@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="crm_deal_estimation.CrmEstimationDashboard">
+        <div class="o_crm_estimation_dashboard o_action h-100 overflow-auto p-4 bg-view">
+            <div class="container-fluid">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <div>
+                        <h2 class="mb-1 fw-bold">CRM Estimation Dashboard</h2>
+                        <p class="text-muted mb-0">
+                            High-priority active pipeline summary and deal estimation breakdown
+                        </p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <label class="text-muted small mb-0" for="crm_est_limit_select">Show top</label>
+                        <select
+                            id="crm_est_limit_select"
+                            class="form-select form-select-sm w-auto"
+                            t-on-change="onLimitChange"
+                            t-att-value="state.limit"
+                        >
+                            <option value="10" t-att-selected="state.limit === 10">10</option>
+                            <option value="20" t-att-selected="state.limit === 20">20</option>
+                            <option value="50" t-att-selected="state.limit === 50">50</option>
+                        </select>
+                        <button
+                            type="button"
+                            class="btn btn-primary btn-sm"
+                            t-on-click="onRefresh"
+                            t-att-disabled="state.loading"
+                        >
+                            <i class="fa fa-refresh me-1" t-att-class="state.loading ? 'fa-spin' : ''"/>
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <div t-if="state.error" class="alert alert-danger" role="alert">
+                    <t t-out="state.error"/>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card border-0 shadow-sm h-100 o_crm_est_kpi_card">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold mb-2">
+                                    Total Pipeline Estimation
+                                </div>
+                                <div class="fs-4 fw-bold text-primary">
+                                    <t t-out="formatAmount(state.summary.total_estimation_amount)"/>
+                                </div>
+                                <div class="text-muted small mt-1">
+                                    Across <t t-out="state.summary.total_count"/> active opportunities
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card border-0 shadow-sm h-100 o_crm_est_kpi_card">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold mb-2">
+                                    High-Value Deals
+                                </div>
+                                <div class="fs-4 fw-bold text-success">
+                                    <t t-out="state.summary.high_value_count"/>
+                                </div>
+                                <div class="text-muted small mt-1">
+                                    Active deals meeting threshold
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card border-0 shadow-sm h-100 o_crm_est_kpi_card">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold mb-2">
+                                    High-Value Estimation Total
+                                </div>
+                                <div class="fs-4 fw-bold text-dark">
+                                    <t t-out="formatAmount(state.summary.high_value_total_amount)"/>
+                                </div>
+                                <div class="text-muted small mt-1">
+                                    Total value of high-priority deals
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card border-0 shadow-sm h-100 o_crm_est_kpi_card">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold mb-2">
+                                    Displayed Top Deals
+                                </div>
+                                <div class="fs-4 fw-bold text-info">
+                                    <t t-out="state.summary.records.length"/>
+                                </div>
+                                <div class="text-muted small mt-1">
+                                    Ordered by highest estimation value
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-transparent d-flex justify-content-between align-items-center py-3">
+                        <h5 class="mb-0 fw-semibold">High-Priority Deal Estimations</h5>
+                        <span class="badge text-bg-secondary">
+                            Showing <t t-out="state.summary.records.length"/> of <t t-out="state.summary.high_value_count"/>
+                        </span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div t-if="state.loading" class="text-center py-5 text-muted">
+                            <i class="fa fa-spinner fa-spin fa-2x mb-2"/>
+                            <div>Loading estimation summary...</div>
+                        </div>
+                        <div t-elif="!state.summary.records.length" class="text-center py-5 text-muted">
+                            No active high-value opportunities found for your current access scope.
+                        </div>
+                        <div t-else="" class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Estimation Code</th>
+                                        <th>Opportunity</th>
+                                        <th>Customer</th>
+                                        <th>Stage</th>
+                                        <th class="text-end">Total Estimation</th>
+                                        <th>Last Reviewed</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr
+                                        t-foreach="state.summary.records"
+                                        t-as="rec"
+                                        t-key="rec.id"
+                                        class="o_crm_est_row"
+                                        t-on-click="() => this.openOpportunity(rec.id)"
+                                    >
+                                        <td>
+                                            <span class="badge text-bg-light border">
+                                                <t t-out="rec.estimation_code || 'New'"/>
+                                            </span>
+                                        </td>
+                                        <td class="fw-semibold text-primary">
+                                            <t t-out="rec.name"/>
+                                        </td>
+                                        <td>
+                                            <t t-out="rec.partner_id ? rec.partner_id[1] : '-'"/>
+                                        </td>
+                                        <td>
+                                            <span class="badge rounded-pill text-bg-info">
+                                                <t t-out="rec.stage_id ? rec.stage_id[1] : '-'"/>
+                                            </span>
+                                        </td>
+                                        <td class="text-end fw-semibold">
+                                            <t t-out="formatAmount(rec.total_estimation_amount)"/>
+                                        </td>
+                                        <td>
+                                            <span t-att-class="rec.last_reviewed_date ? 'text-success' : 'text-warning fw-semibold'">
+                                                <t t-out="formatReviewedDate(rec.last_reviewed_date)"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

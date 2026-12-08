@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_stage_form_inherit_deal_estimation" model="ir.ui.view">
+        <field name="name">crm.stage.form.inherit.deal.estimation</field>
+        <field name="model">crm.stage</field>
+        <field name="inherit_id" ref="crm.crm_stage_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='is_won']" position="after">
+                <field name="is_review_stage" invisible="is_won"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_stage_tree_inherit_deal_estimation" model="ir.ui.view">
+        <field name="name">crm.stage.list.inherit.deal.estimation</field>
+        <field name="model">crm.stage</field>
+        <field name="inherit_id" ref="crm.crm_stage_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='is_won']" position="after">
+                <field name="is_review_stage" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

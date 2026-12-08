@@ -1,0 +1,14 @@
+.o_crm_estimation_dashboard {
+    .o_crm_est_kpi_card {
+        border-radius: 0.5rem;
+        transition: transform 0.15s ease-in-out;
+
+        &:hover {
+            transform: translateY(-2px);
+        }
+    }
+
+    .o_crm_est_row {
+        cursor: pointer;
+    }
+}

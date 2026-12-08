@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_crm_lead_estimation_line_salesman,crm.lead.estimation.line.salesman,model_crm_lead_estimation_line,sales_team.group_sale_salesman,1,1,1,1
+access_crm_lead_estimation_line_manager,crm.lead.estimation.line.manager,model_crm_lead_estimation_line,sales_team.group_sale_manager,1,1,1,1
+access_crm_lead_estimation_line_portal,crm.lead.estimation.line.portal,model_crm_lead_estimation_line,base.group_portal,1,0,0,0
+access_crm_lead_portal,crm.lead.portal,crm.model_crm_lead,base.group_portal,1,0,0,0
+access_crm_stage_portal,crm.stage.portal,crm.model_crm_stage,base.group_portal,1,0,0,0

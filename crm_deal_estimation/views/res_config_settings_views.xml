@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_deal_estimation" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.crm.deal.estimation</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="crm.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='crm']" position="inside">
+                <block title="Deal Estimation" name="crm_deal_estimation_setting_container">
+                    <setting
+                        id="crm_high_value_deal_threshold_setting"
+                        string="High-Value Deal Threshold"
+                        help="Minimum total estimation amount required to flag an opportunity as a High-Value Deal."
+                    >
+                        <div class="content-group mt16">
+                            <div class="row">
+                                <label
+                                    for="high_value_deal_threshold"
+                                    string="Threshold Amount"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="high_value_deal_threshold" class="col-lg-7"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting
+                        id="crm_estimation_discount_warning_setting"
+                        string="Discount Warning Threshold"
+                        help="Show a warning notification when an estimation line discount exceeds this percentage (0-100)."
+                    >
+                        <div class="content-group mt16">
+                            <div class="row">
+                                <label
+                                    for="estimation_discount_warning_threshold"
+                                    string="Max Discount (%)"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="estimation_discount_warning_threshold" class="col-lg-7"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting
+                        id="crm_estimation_default_prices_setting"
+                        string="Default Estimation Unit Prices"
+                        help="Default unit prices applied automatically when changing an estimation line category."
+                    >
+                        <div class="content-group mt16">
+                            <div class="row mb-2">
+                                <label
+                                    for="estimation_default_price_service"
+                                    string="Service"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="estimation_default_price_service" class="col-lg-7"/>
+                            </div>
+                            <div class="row mb-2">
+                                <label
+                                    for="estimation_default_price_hardware"
+                                    string="Hardware"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="estimation_default_price_hardware" class="col-lg-7"/>
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="estimation_default_price_license"
+                                    string="License"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="estimation_default_price_license" class="col-lg-7"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
